@@ -1,0 +1,283 @@
+/* =========================================================
+   University Portal - Shared Styles
+   ========================================================= */
+
+:root {
+    --primary: #4f46e5;
+    --primary-dark: #4338ca;
+    --primary-light: #eef2ff;
+    --accent: #06b6d4;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --text: #1f2937;
+    --text-muted: #6b7280;
+    --border: #e5e7eb;
+    --bg-card: #ffffff;
+    --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text);
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background-attachment: fixed;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 16px;
+}
+
+/* ---------- Top brand ---------- */
+.brand {
+    color: #fff;
+    text-align: center;
+    margin-bottom: 28px;
+}
+.brand h1 {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: .5px;
+}
+.brand span {
+    opacity: .85;
+    font-size: 14px;
+}
+
+/* ---------- Card containers ---------- */
+.card {
+    background: var(--bg-card);
+    width: 100%;
+    max-width: 460px;
+    border-radius: var(--radius);
+    padding: 36px 34px;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.25);
+}
+.card.wide {
+    max-width: 900px;
+}
+
+.card h2 {
+    margin-top: 0;
+    margin-bottom: 6px;
+    font-size: 24px;
+}
+.card .subtitle {
+    color: var(--text-muted);
+    margin-bottom: 24px;
+    font-size: 14px;
+}
+
+/* ---------- Form elements ---------- */
+.form-group {
+    margin-bottom: 18px;
+}
+.form-row {
+    display: flex;
+    gap: 14px;
+}
+.form-row .form-group { flex: 1; }
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--text);
+}
+
+input[type=text],
+input[type=email],
+input[type=password],
+input[type=number],
+input[type=tel],
+select {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    font-size: 14px;
+    background: #fafafa;
+    transition: border-color .15s, background .15s;
+}
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: #fff;
+}
+
+button, .btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    background: var(--primary);
+    color: #fff;
+    transition: background .15s, transform .05s;
+    text-align: center;
+    display: inline-block;
+    text-decoration: none;
+}
+button:hover, .btn:hover { background: var(--primary-dark); }
+button:active, .btn:active { transform: scale(0.99); }
+
+.btn-outline {
+    background: transparent;
+    color: var(--primary);
+    border: 1.5px solid var(--primary);
+}
+.btn-outline:hover { background: var(--primary-light); }
+
+.btn-danger { background: var(--danger); }
+.btn-danger:hover { background: #b91c1c; }
+
+.link-row {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 14px;
+    color: var(--text-muted);
+}
+.link-row a {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+.link-row a:hover { text-decoration: underline; }
+
+/* ---------- Role toggle tabs on signup/login ---------- */
+.role-toggle {
+    display: flex;
+    background: var(--primary-light);
+    border-radius: 10px;
+    padding: 4px;
+    margin-bottom: 22px;
+}
+.role-toggle label {
+    flex: 1;
+    text-align: center;
+    margin: 0;
+    padding: 9px 0;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--primary-dark);
+    transition: background .15s, color .15s;
+}
+.role-toggle input { display: none; }
+.role-toggle input:checked + label {
+    background: var(--primary);
+    color: #fff;
+}
+
+.hidden { display: none !important; }
+
+/* ---------- Alerts ---------- */
+.alert {
+    padding: 12px 14px;
+    border-radius: 9px;
+    margin-bottom: 18px;
+    font-size: 14px;
+    font-weight: 500;
+}
+.alert-error {
+    background: #fef2f2;
+    color: var(--danger);
+    border: 1px solid #fecaca;
+}
+.alert-success {
+    background: #f0fdf4;
+    color: var(--success);
+    border: 1px solid #bbf7d0;
+}
+
+/* ---------- Dashboard ---------- */
+.navbar {
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+    color: #fff;
+}
+.navbar .welcome { font-size: 17px; font-weight: 600; }
+.navbar .welcome span { opacity: .8; font-weight: 400; font-size: 13px; display:block;}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+@media (max-width: 720px) {
+    .grid-2 { grid-template-columns: 1fr; }
+}
+
+.info-box {
+    background: var(--primary-light);
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 20px;
+}
+.info-box dl { margin: 0; }
+.info-box dt {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--text-muted);
+    margin-top: 10px;
+}
+.info-box dt:first-child { margin-top: 0; }
+.info-box dd {
+    margin: 2px 0 0;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+th, td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+}
+th {
+    color: var(--text-muted);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+tr:last-child td { border-bottom: none; }
+
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+}
+
+.empty-state {
+    text-align: center;
+    color: var(--text-muted);
+    padding: 30px 0;
+    font-size: 14px;
+}
+
+.section-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 14px;
+}
