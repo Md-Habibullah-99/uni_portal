@@ -49,9 +49,3 @@ INSERT INTO Students (id, name, dept, email, phone, pass, sem, tId) VALUES
     (8, 'nop', 'dept_3', 'nop@gmail.com', '011111111111', '1nop', 2, 3),
     (9, 'opq', 'dept_1', 'opq@gmail.com', '011111111111', '1opq', 1, 4),
     (10, 'pqr', 'dept_1', 'pqr@gmail.com', '011111111111', '1pqr', 6, 1);
-
--- NOTE: the original sample data had tId = 5 for student "klm" and
--- tId = 5 for student "pqr", but no Teacher with id 5 exists (the
--- 5th row was a duplicate of teacher id 4 and was removed above).
--- Those two rows were re-pointed to tId = 1 so the foreign key is valid.
--- Feel free to change them from a dashboard after logging in.
